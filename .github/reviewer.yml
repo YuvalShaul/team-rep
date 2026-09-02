@@ -1,0 +1,65 @@
+# Configuration for the pr-reviewer app.
+#
+# This file tells the app how to behave on this repository. Every key is
+# optional; the values shown below are the built-in defaults, so a file
+# containing nothing but comments behaves exactly like this one.
+#
+# READ FROM THE DEFAULT BRANCH ONLY. The app always loads this file from
+# `main`, never from the branch it is reviewing, so that a pull request cannot
+# change the rules it is about to be judged by. That means editing this file
+# inside a pull request has no effect until that pull request is merged.
+#
+# FORMAT: a deliberately tiny slice of YAML. One `key: value` per line, plus
+# blank lines and `#` comments. No indentation, no lists, no quotes, no
+# unknown keys. Anything else and the app rejects the whole file, logs the
+# line number, and falls back to the defaults.
+
+
+# rounds — how many times the app requests changes before it approves.
+#
+# Each round is one "changes requested" review that you answer by pushing
+# another commit. After the last round, the next push gets an approval.
+#
+#   rounds: 0   approve on sight, no changes ever requested
+#   rounds: 1   request changes once, approve on the next push  (default)
+#   rounds: 3   three rounds of back-and-forth before approval
+#
+# The app counts rounds by looking at its own past reviews on the pull
+# request; it stores nothing of its own.
+rounds: 1
+
+
+# merge — WHO presses the merge button, and if it is the app, HOW it merges.
+#
+# This is not a "merge style" setting for the repository. It cannot influence
+# how *you* merge — GitHub's merge button is yours and this file has no say
+# over it. It only decides whether the app merges at all, and if so, which
+# kind of merge it performs. That is why "whether" and "how" are one key.
+#
+#   merge: never    the app approves and stops; you press Merge   (default)
+#   merge: merge    after approving, the app merges it itself, as a merge commit
+#   merge: squash   after approving, the app merges it itself, squashing the
+#                   branch's commits into one
+#   merge: rebase   after approving, the app merges it itself, by rebasing
+#
+# So `merge: squash` means "the app presses Merge, choosing Squash and merge",
+# NOT "when someone merges, squash it".
+#
+# Anything other than `never` requires the app to have the Contents: Read &
+# write permission. If a merge is impossible at that moment — a conflict, a
+# check still running, the branch behind `main` — the app gives up quietly and
+# leaves the pull request approved for you to deal with. It never withdraws
+# its approval.
+#
+# Keep this at `never` while you are practising: pressing Merge yourself, and
+# then tidying up the branch, is part of the loop you are trying to learn.
+merge: never
+
+
+# There is no `delay` key. Reviews always arrive about ten seconds after the
+# event that triggered them, and that pause is fixed. A file containing a
+# `delay:` line is rejected outright.
+#
+# Labels beat this file. On any single pull request, `reviewer:approve` or
+# `reviewer:request-changes` overrides whatever is configured here — see
+# README.md.
