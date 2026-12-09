@@ -77,23 +77,18 @@ The point of practising is to feel the gate close.
 
 ### Where to set it
 
-**Settings → Rules → Rulesets → New ruleset → New branch ruleset**
+**Settings → Branches → Add classic branch protection rule**
 
-On some accounts this lives at **Settings → Branches → Add branch protection rule**. Either is fine — same options.
+The same box offers **Add branch ruleset**, GitHub's newer screen for rules, whose form is laid out differently. These steps use the classic rule.
 
 ### What to set
 
-- Any name.
-- **Enforcement status: Active**.
-- Target the **default branch** (`main`).
+- **Branch name pattern**: `main`.
+- Tick **Require a pull request before merging**. No one commits straight to `main` any more.
+  - **Require approvals** comes up ticked, at **1**. Leave it so: the app gives that approval.
+- Tick **Do not allow bypassing the above settings**. Without it, you as the owner are an admin, and admins are exempt from every rule above.
 
-Then switch on:
-
-- **Require a pull request before merging** — no committing straight to `main`.
-- **Require approvals: 1** — the approval the app will give you.
-- **Do not allow bypassing the above settings** — without this tick, you as owner are quietly exempt from every rule you just wrote, and none of it means anything.
-
-Save.
+Click **Create**.
 
 From now on, the only route into `main` is an approved pull request. That is the point.
 
