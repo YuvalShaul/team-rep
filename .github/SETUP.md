@@ -20,27 +20,23 @@ Everything from here happens in **your fork**. If the name at the top of the pag
 
 ## 2. Install the pr-reviewer app
 
-The app plays your teammate. Without it, nothing in this exercise happens.
+The app plays your teammate. Without it, nothing in this exercise happens. On GitHub its name is **yuval-pr-trainer**.
 
-- Install it on **your fork only** — not on "all repositories".
-- Grant **both** permissions below.
+- Open [github.com/apps/yuval-pr-trainer/installations/new](https://github.com/apps/yuval-pr-trainer/installations/new), signed in to your own account.
+- If GitHub asks where to install it, choose your own account.
+- Choose **Only select repositories**, and pick your fork, `your-username/team-rep`. Not "All repositories".
+- The page lists the permissions the app asks for. Two of them matter:
 
-| Permission | Setting | Why |
+| Permission | Access | Why |
 |---|---|---|
 | **Pull requests** | Read & write | Lets the app post reviews at all. |
-| **Contents** | Read & write | Lets the app merge — **and** makes GitHub count its approval as a real one. |
+| **Contents** | Read & write | Gives the app write access, so GitHub counts its approval in step 4. |
 
-### Why Contents matters
+- Click **Install**.
 
-Worth reading twice, because it is not guessable:
+The app's owner set these permissions. You accept them as they are: there is nothing to tick.
 
-- In step 4 you will require *one approving review by a reviewer with write access*.
-- With only Pull requests write, the app's approval looks completely normal on the page.
-- But GitHub does not count it, and the merge button stays blocked.
-- Nothing explains why.
-- Granting Contents: Read & write clears it immediately — no new review needed.
-
-Already installed it without this? Change it at **Settings → Integrations → Applications → pr-reviewer → Configure**.
+To see what you installed, or to change which repository the app may use: your avatar → **Settings** → **Applications** → **Installed GitHub Apps** → **Configure** beside yuval-pr-trainer.
 
 ---
 
